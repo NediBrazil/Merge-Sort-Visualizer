@@ -64,7 +64,7 @@ function init() {
 function visualize(arrayState) {
   context.clearRect(0, 0, canvas.width, canvas.height);
   let aspectRatioX = canvas.width / size;
-  let maxVal = Math.max(...arrayState);
+  let maxVal = Math.max(...arr);
   let aspectRatioY = canvas.height / maxVal;
 
   for (let i = 0; i < size; i++) {
