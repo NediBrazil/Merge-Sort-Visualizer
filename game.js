@@ -5,6 +5,13 @@ const context = canvas.getContext("2d");
 let steps = [];
 let currentStep = 0;
 
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
 function recordStep() {
   steps.push([...arr]);
 }
@@ -49,7 +56,7 @@ function mergeSort(arr, left, right) {
 
 function init() {
   for (let i = 0; i < size; i++) {
-    arr[i] = Math.floor(Math.random() * 100) + 1;
+    arr[i] = Math.floor(Math.random() * 1000) + 1;
   }
   recordStep();
 }
@@ -82,4 +89,5 @@ function animate() {
 
 init();
 mergeSort(arr, 0, size - 1);
+console.log(arr);
 animate();
